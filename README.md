@@ -1,54 +1,33 @@
-1. Bugüne Kadar Projede Ne Yaptık?
+# 🧬 PDB Tabanlı 3D Protein Çakıştırma ve Analiz Aracı
 
-Projenin vize raporu kısmına kadar olan ilk yarısında, aşağıdaki temel modüller ve işlevler başarıyla
-geliştirilmiş ve test edilmiştir:
-- Web Arayüzü ve Veri Yükleme: Kullanıcıların bilgisayarlarındaki normal ve mutant (farklı) PDB
-dosyalarını Streamlit kütüphanesi sayesinde kolayca yükleyebilecekleri bir yan panel (sidebar) yapısı
-tasarlanmıştır. Sade ve işlevsel bir tasarım ile kullanım kolaylığı hedeflenmiştir.
-- PDB Header Analizi ve İstatistik Çıkarma: Yüklenen PDB dosyalarının başlık verileri BioPython
-altyapısı kullanılarak detaylıca taranmış ve şu istatistikler arayüze kazandırılmıştır:
-o Dosya ismi ve içeriğe göre proteinin resmi adı,
-o Toplam atom ve amino asit sayısı ile zincir yapısı,
-o Deneysel çözünürlük değeri (Ångström cinsinden netlik derecesi),
-o Ortalama B-faktörü (atomların termal hareketliliğini/esnekliğini gösteren değer),
-o Yapının çözümünde kullanılan deneysel yöntem.
-- 3D Görselleştirme: Proteinlerin istatistiksel analizleri yapıldıktan sonra, py3Dmol kütüphanesi
-entegre edilerek normal ve mutant proteinlerin 3D modelleri oluşturulmuştur. Bu sayede yapılar
-tarayıcı üzerinde dinamik olarak döndürülebilir ve yakınlaştırılarak incelenebilir hale getirilmiştir.
-- İki Proteinin Çakıştırılması (Superimposition) ve RMSD Analizi: BioPython altyapısı
-kullanılarak iki farklı protein yapısının alfa karbon (C𝛼) atomları uzaysal olarak hizalanmış, optimal
-matris dönüşümleri uygulanmış ve Kabsch algoritması vasıtasıyla iki yapı arasındaki ortalama
-sapmayı gösteren RMSD (Root Mean Square Deviation) değeri anlık olarak hesaplanmıştır. RMSD
-analizi yapıldıktan sonra çakıştırma işleminin nasıl görüldüğünü gösteren ayrı bir 3D modeli
-oluşturulmuştur. Çakıştırılan proteinlerin 3D ortamda nasıl üst üste gelip çakıştığı bu ortamda daha
-kolay incelenebilir ve anlaşılabilir hale gelmiştir.
-- Durum Yönetimi ve Optimizasyon: Streamlit sayfa yenilemelerinde (rerun) yaşanabilecek veri
-kayıplarını önlemek adına durum yönetimi yapılandırılmış ve uzun protein açıklamaları kullanıcı
-dostu olacak şekilde sadeleştirilmiştir.
+Bu proje, Protein Data Bank (`.pdb`) formatındaki iki protein yapısını (örneğin referans/normal ve mutant ya da farklı konformasyonlardaki yapıları) 3 boyutlu uzayda üst üste çakıştırarak yapısal sapmaları ve dizi farklarını analiz eden etkileşimli bir biyoinformatik web uygulamasıdır.
 
-2. Bugüne Kadar Proje İçin Neyi Yapmadık?
-   
-Projenin bu vize aşamasında temel modüllerin kusursuz çalışması hedeflenmiştir. Projenin mevcut
-sınırları gereği aşağıdaki özellikler bilinçli olarak kapsam dışı bırakılmış ve final dönemine ertelenmiştir:
-- Çoklu Zincir ve Heteroatom Filtrelemesi:
-- Gelişmiş Skorlama Metrikleri (TM-score):
-- Raporlama ve Dışa Aktarma:
-- Toplu (Batch) İşlem Desteği:
-  
-4. Bugüne Kadar Projede Karşılaştığımız Sorunlar ve Çözümleri
-   
-Proje geliştirme sürecinde karşılaşılan teknik zorluklar ve uygulanan mühendislik çözümleri şunlardır:
-- Sorun: PDB veritabanından çekilen bazı protein çiftlerinde (örneğin normal ve mutant hemoglobin
-yapıları: 2HHB ve 4HHB), resmi başlık kayıtlarının (COMPND) aynı olması nedeniyle arayüzde
-proteinlerin birbirinden ayırt edilememesi.
-Çözüm: BioPython üst veri yapısının güvenli bir şekilde taranması ve dosya adlarının (uzantısız
-PDB kodları) başlık bilgisiyle dinamik olarak harmanlanması sağlanarak her iki yapının arayüzde net
-bir şekilde ayrışması sağlandı.
-- Sorun: PDB dosyalarının içerisindeki binlerce atom ve koordinat verisinin anlık olarak işlenmesi
-sırasında Streamlit arayüzünün gereksiz yeniden yükleme döngülerine girmesi.
-Çözüm: Veri işleme ve istatistik çıkarma süreçleri optimize edilerek performans artırıldı ve arayüzün
-akıcı çalışması sağlandı.
-- Sorun: Tarayıcı tabanlı 3D görselleştirme kütüphanesinin (py3Dmol) Streamlit bileşenleriyle
-uyumlu çalıştırılması ve çakıştırılmış yapıların arayüzde doğru üst üste bindirilememesi.
-Çözüm: HTML bileşen wrapper yapısı kullanılarak 3D modellerin tarayıcı üzerinde hatasız ve
-donanım hızlandırmalı olarak gösterilmesi sağlandı.
+> 📌 **Geliştirme Durumu:** Proje aktif olarak geliştirilmektedir. Her aşamaya ait dondurulmuş sürümlere ve detaylı değişiklik notlarına sağdaki **[Releases](../../releases)** bölümünden ulaşabilirsiniz.
+
+## ✨ Temel Özellikler
+- **Yapısal Ön İnceleme:** Yüklenen PDB dosyalarının çözünürlük, B-faktör, zincir, ligand, su ve NMR model bilgilerini otomatik özetler.
+- **Çoklu Zincir ve Heteroatom Filtreleme:** İstenen protein zincirlerini seçme, kristalografik su moleküllerini temizleme ve ligand/iyonları görünümde tutma veya çıkarma imkânı sunar.
+- **3D Çakıştırma ve Sapma Analizi:** Kabsch algoritması (Biopython `Superimposer`) ile Cα atomlarını üst üste bindirerek global/zincir bazlı **RMSD (Å)**, dizi özdeşliği ve mutasyon farklarını hesaplar.
+- **Etkileşimli 3D Görselleştirme:** `py3Dmol` ile protein omurgasını, bağlı ligandları ve üst üste çakıştırılmış iki yapıyı tarayıcı üzerinde etkileşimli olarak inceler.
+- **Örnek Veri Seti:** Depo içindeki `data/` klasöründe test amaçlı hazır hemoglobin, T4 lizozim, insülin ve glukagon PDB çiftleri yer alır.
+
+## 🗺️ Geliştirme Yol Haritası
+- [x] **v1.0 (Vize):** Temel PDB yükleme, tek zincir 3D çakıştırma ve RMSD analizi
+- [x] **v1.1 (Konu 1):** Çoklu zincir eşleştirme, heteroatom/su filtreleme ve eğitimsel arayüz
+- [ ] **v1.2 (Konu 2):** TM-score yapısal benzerlik metriği
+- [ ] **v1.3 (Konu 3):** PDF / Word analiz raporu dışa aktarma
+- [ ] **v1.4 (Konu 4):** Çoklu PDB dosyalarıyla toplu analiz (batch processing)
+
+## 🛠️ Kullanılan Teknolojiler
+- **Python**, **Streamlit** (Web arayüzü)
+- **Biopython** (PDB ayrıştırma ve 3D çakıştırma)
+- **py3Dmol** (Etkileşimli 3D moleküler görselleştirme)
+- **NumPy** & **Pandas** (Sayısal hesaplamalar ve tablo çıktıları)
+
+## 🚀 Kurulum ve Çalıştırma
+
+```bash
+git clone [https://github.com/enesayd06/protein-3d-analiz.git](https://github.com/enesayd06/protein-3d-analiz.git)
+cd protein-3d-analiz
+pip install -r requirements.txt
+streamlit run app.py
