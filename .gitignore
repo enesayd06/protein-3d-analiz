@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+normal_temp.pdb
+mutant_temp.pdb
+mutant_aligned.pdb
